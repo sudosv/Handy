@@ -345,6 +345,10 @@
             "name": "Megszakítás billentyűparancsa",
             "description": "Billentyűparancs az aktuális felvétel megszakításához."
           },
+          "cycle_language": {
+            "name": "Nyelvváltás billentyűparancsa",
+            "description": "Billentyűparancs a következő előnyben részesített nyelvre váltáshoz."
+          },
           "transcribe_with_post_process": {
             "name": "Utófeldolgozás billentyűparancsa",
             "description": "Opcionális: külön billentyűparancs, amely az átiratra mindig AI-alapú utófeldolgozást alkalmaz."

@@ -345,6 +345,10 @@
             "name": "Skrót anulowania",
             "description": "Skrót klawiaturowy do anulowania bieżącego nagrywania."
           },
+          "cycle_language": {
+            "name": "Skrót zmiany języka",
+            "description": "Skrót klawiaturowy do przełączenia na kolejny z preferowanych języków."
+          },
           "transcribe_with_post_process": {
             "name": "Skrót postprocessingu",
             "description": "Opcjonalnie: Dedykowany skrót klawiszowy, który zawsze stosuje postprocessing AI do transkrypcji."

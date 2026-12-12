@@ -345,6 +345,10 @@
             "name": "Phím tắt hủy",
             "description": "Phím tắt để hủy bản ghi hiện tại."
           },
+          "cycle_language": {
+            "name": "Phím tắt đổi ngôn ngữ",
+            "description": "Phím tắt để chuyển sang ngôn ngữ tiếp theo trong các ngôn ngữ ưu tiên của bạn."
+          },
           "transcribe_with_post_process": {
             "name": "Phím tắt xử lý sau",
             "description": "Tùy chọn: Phím tắt chuyên dụng luôn áp dụng xử lý sau bằng AI cho bản chuyển đổi của bạn."

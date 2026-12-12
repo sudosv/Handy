@@ -345,6 +345,10 @@
             "name": "Zkratka zrušení",
             "description": "Klávesová zkratka pro zrušení aktuálního nahrávání."
           },
+          "cycle_language": {
+            "name": "Zkratka přepnutí jazyka",
+            "description": "Klávesová zkratka pro přepnutí na další z vašich preferovaných jazyků."
+          },
           "transcribe_with_post_process": {
             "name": "Klávesa pro následné zpracování",
             "description": "Volitelné: Vyhrazená klávesová zkratka, která vždy použije AI následné zpracování na váš přepis."

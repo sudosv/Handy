@@ -207,6 +207,10 @@
   flex: none;
   color: var(--notice);
 }
+/* Cycle Language pill: same layout as a notice, in the text color. */
+.nglyph.lglyph {
+  color: var(--color-text);
+}
 .nlabel {
   font-size: 12px;
   color: var(--color-text);

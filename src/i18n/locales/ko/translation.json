@@ -345,6 +345,10 @@
             "name": "취소 단축키",
             "description": "현재 녹음을 취소하는 키보드 단축키입니다."
           },
+          "cycle_language": {
+            "name": "언어 전환 단축키",
+            "description": "선호하는 언어 중 다음 언어로 전환하는 키보드 단축키입니다."
+          },
           "transcribe_with_post_process": {
             "name": "후처리 단축키",
             "description": "선택 사항: 항상 AI 후처리를 적용하는 전용 단축키입니다."

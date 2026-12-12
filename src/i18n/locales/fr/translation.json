@@ -345,6 +345,10 @@
             "name": "Raccourci d'Annulation",
             "description": "Le raccourci clavier pour annuler l'enregistrement en cours."
           },
+          "cycle_language": {
+            "name": "Raccourci de Changement de Langue",
+            "description": "Le raccourci clavier pour passer à la langue suivante parmi vos langues préférées."
+          },
           "transcribe_with_post_process": {
             "name": "Raccourci de post-traitement",
             "description": "Facultatif : Un raccourci dédié qui applique toujours le post-traitement IA à votre transcription."

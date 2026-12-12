@@ -10,6 +10,7 @@ import type {
   StreamTextEvent,
   StreamWorkKind,
 } from "@/bindings";
+import { Languages } from "lucide-react";
 import { NoticeBadgeIcon } from "@/components/icons/NoticeBadgeIcon";
 import i18n, { syncLanguageFromSettings } from "@/i18n";
 import { noticeDisplay } from "@/lib/notices";
@@ -22,7 +23,8 @@ type OverlayState =
   | "transcribing"
   | "processing"
   | "notice"
-  | "live_notice";
+  | "live_notice"
+  | "language";
 
 const isNoticeState = (state: OverlayState) =>
   state === "notice" || state === "live_notice";
@@ -42,6 +44,21 @@ const OVERLAY_FADE_MS = 300;
 
 // 13px padding on each side, the 16px badge and its 7px gap.
 const NOTICE_PILL_CHROME = 49;
+
+// Intl names "nb" Norwegian Bokmål; people say Norwegian (as in settings).
+const NAME_CODES: Record<string, string> = { nb: "no" };
+
+/** A language's name in the UI language, for the Cycle Language pill. */
+const languageLabel = (code: string, uiLanguage: string): string => {
+  try {
+    const names = new Intl.DisplayNames([uiLanguage, "en"], {
+      type: "language",
+    });
+    return names.of(NAME_CODES[code] ?? code) ?? code;
+  } catch {
+    return code;
+  }
+};
 
 const RecordingOverlay: React.FC = () => {
   const { t } = useTranslation();
@@ -80,6 +97,8 @@ const RecordingOverlay: React.FC = () => {
   // while overflowing, so the resting first line stays crisp flush under the pill.
   const [overflowing, setOverflowing] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
+  // Set by the Cycle Language shortcut; shown while the state is "language".
+  const [languageCode, setLanguageCode] = useState<string | null>(null);
   const [noticeWidth, setNoticeWidth] = useState<number>();
   const noticeProbeRef = useRef<HTMLSpanElement>(null);
   const fadeTimerRef = useRef<ReturnType<typeof setTimeout>>();
@@ -99,10 +118,19 @@ const RecordingOverlay: React.FC = () => {
         setNotice(event.payload);
       });
 
+      const unlistenLanguage = await listen<string>(
+        "overlay-language",
+        (event) => {
+          clearTimeout(fadeTimerRef.current);
+          setLanguageCode(event.payload);
+        },
+      );
+
       const unlistenShow = await listen("show-overlay", async (event) => {
         const overlayState = event.payload as OverlayState;
         clearTimeout(fadeTimerRef.current);
         if (!isNoticeState(overlayState)) setNotice(null);
+        if (overlayState !== "language") setLanguageCode(null);
         // Reset synchronously before settings I/O. A fast microphone can emit
         // recording-ready while the awaits below are in flight; resetting after
         // them would overwrite that event and leave the overlay stuck arming.
@@ -145,6 +173,7 @@ const RecordingOverlay: React.FC = () => {
         clearTimeout(fadeTimerRef.current);
         fadeTimerRef.current = setTimeout(() => {
           setNotice(null);
+          setLanguageCode(null);
           setStreamText({ committed: "", tentative: "" });
         }, OVERLAY_FADE_MS);
       });
@@ -205,6 +234,7 @@ const RecordingOverlay: React.FC = () => {
 
       return () => {
         unlistenNotice();
+        unlistenLanguage();
         unlistenShow();
         unlistenHide();
         unlistenReady();
@@ -253,6 +283,12 @@ const RecordingOverlay: React.FC = () => {
   const noticeTitle = shownNotice
     ? t(noticeDisplay(shownNotice.code).title)
     : "";
+  const shownLanguage = state === "language" ? languageCode : null;
+  const languageTitle = shownLanguage
+    ? languageLabel(shownLanguage, i18n.language)
+    : "";
+  // The text a badge pill (notice or language) is sized to.
+  const pillTitle = noticeTitle || languageTitle;
 
   // CSS can't animate to an intrinsic width, so a notice pill gets a measured one.
   useLayoutEffect(() => {
@@ -261,9 +297,9 @@ const RecordingOverlay: React.FC = () => {
     setNoticeWidth(
       Math.ceil(probe.getBoundingClientRect().width) + NOTICE_PILL_CHROME,
     );
-  }, [noticeTitle, isVisible]);
+  }, [pillTitle, isVisible]);
 
-  if (!isVisible && !shownNotice) return null;
+  if (!isVisible && !shownNotice && !shownLanguage) return null;
 
   // Re-pin when the user is within ~a line of the bottom; unpin otherwise.
   const handleStreamScroll = () => {
@@ -343,10 +379,16 @@ const RecordingOverlay: React.FC = () => {
       <span className="nlabel">{noticeTitle}</span>
     </div>
   );
-  const noticeProbe = shownNotice && (
+  const noticeProbe = (shownNotice || shownLanguage) && (
     <span ref={noticeProbeRef} className="nlabel nprobe" aria-hidden="true">
-      {noticeTitle}
+      {pillTitle}
     </span>
+  );
+  const languageRow = (
+    <div className="sbase snotice">
+      <Languages className="nglyph lglyph" size={16} aria-hidden="true" />
+      <span className="nlabel">{languageTitle}</span>
+    </div>
   );
   const noticeClass = shownNotice ? `cnotice level-${shownNotice.level}` : "";
   const dismissNotice = shownNotice
@@ -444,14 +486,18 @@ const RecordingOverlay: React.FC = () => {
       {noticeProbe}
       <div
         className={`scard compact ${working && isVisible ? "cworking" : ""} ${noticeClass}`}
-        style={shownNotice ? { width: noticeWidth } : undefined}
+        style={
+          shownNotice || shownLanguage ? { width: noticeWidth } : undefined
+        }
         onClick={dismissNotice}
       >
         {shownNotice
           ? noticeRow
-          : working
-            ? workingRow(workLabel, true)
-            : listeningRow(false, true)}
+          : shownLanguage
+            ? languageRow
+            : working
+              ? workingRow(workLabel, true)
+              : listeningRow(false, true)}
       </div>
     </div>
   );

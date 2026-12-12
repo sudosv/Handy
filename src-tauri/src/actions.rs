@@ -1063,6 +1063,17 @@ impl ShortcutAction for CancelAction {
     }
 }
 
+// Cycle Language Action: fires once per press; release does nothing.
+struct CycleLanguageAction;
+
+impl ShortcutAction for CycleLanguageAction {
+    fn start(&self, app: &AppHandle, _binding_id: &str, _shortcut_str: &str) {
+        crate::language_cycle::cycle_language(app);
+    }
+
+    fn stop(&self, _app: &AppHandle, _binding_id: &str, _shortcut_str: &str) {}
+}
+
 // Test Action
 struct TestAction;
 
@@ -1102,6 +1113,10 @@ pub static ACTION_MAP: Lazy<HashMap<String, Arc<dyn ShortcutAction>>> = Lazy::ne
     map.insert(
         "cancel".to_string(),
         Arc::new(CancelAction) as Arc<dyn ShortcutAction>,
+    );
+    map.insert(
+        "cycle_language".to_string(),
+        Arc::new(CycleLanguageAction) as Arc<dyn ShortcutAction>,
     );
     map.insert(
         "test".to_string(),

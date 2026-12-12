@@ -699,6 +699,33 @@ pub fn show_overlay_notice(app_handle: &AppHandle, notice: &Notice) {
     });
 }
 
+/// How long the Cycle Language pill holds before it fades.
+const LANGUAGE_HOLD: Duration = Duration::from_millis(1500);
+
+/// Flashes the newly selected language (`code`) in the compact pill, then
+/// fades it unless something newer has shown. Only used while idle, so it
+/// never stands in for a session and leaves the session flags alone.
+pub fn show_overlay_language(app_handle: &AppHandle, code: &str) {
+    if !OVERLAY_ENABLED.load(Ordering::Relaxed) {
+        return;
+    }
+    let handle = app_handle.clone();
+    let code = code.to_string();
+    // On the main thread for the same reason as show_overlay_state.
+    let _ = app_handle.run_on_main_thread(move || {
+        let _ = handle.emit_to("recording_overlay", "overlay-language", code);
+        show_overlay_state_on_main(&handle, "language");
+
+        let generation = OVERLAY_SHOW_GENERATION.load(Ordering::SeqCst);
+        std::thread::spawn(move || {
+            std::thread::sleep(LANGUAGE_HOLD);
+            if OVERLAY_SHOW_GENERATION.load(Ordering::SeqCst) == generation {
+                hide_recording_overlay(&handle);
+            }
+        });
+    });
+}
+
 /// Hides the notice early, unless a new session has replaced it.
 pub fn dismiss_overlay_notice(app_handle: &AppHandle) {
     let shown = OVERLAY_SHOW_GENERATION.load(Ordering::SeqCst);

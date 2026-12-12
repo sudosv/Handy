@@ -345,6 +345,10 @@
             "name": "Kortkommando för att avbryta",
             "description": "Kortkommandot för att avbryta den aktuella inspelningen."
           },
+          "cycle_language": {
+            "name": "Kortkommando för att byta språk",
+            "description": "Kortkommandot för att byta till nästa av dina föredragna språk."
+          },
           "transcribe_with_post_process": {
             "name": "Snabbkommando för efterbearbetning",
             "description": "Valfritt: En dedikerad snabbknapp som alltid tillämpar AI-efterbearbetning på din transkription."

@@ -345,6 +345,10 @@
             "name": "Cancel Shortcut",
             "description": "The keyboard shortcut to cancel the current recording."
           },
+          "cycle_language": {
+            "name": "Cycle Language Shortcut",
+            "description": "The keyboard shortcut to switch to the next of your preferred languages."
+          },
           "transcribe_with_post_process": {
             "name": "Post-Processing Hotkey",
             "description": "Optional: A dedicated hotkey that always applies AI post-processing to your transcription."

@@ -345,6 +345,10 @@
             "name": "Drecera de cancel·lació",
             "description": "La drecera de teclat per cancel·lar l'enregistrament actual."
           },
+          "cycle_language": {
+            "name": "Drecera de canvi d'idioma",
+            "description": "La drecera de teclat per passar al següent dels teus idiomes preferits."
+          },
           "transcribe_with_post_process": {
             "name": "Drecera de postprocessament",
             "description": "Opcional: una drecera específica que sempre aplica postprocessament amb IA a la transcripció."

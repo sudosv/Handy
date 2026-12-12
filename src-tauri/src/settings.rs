@@ -997,6 +997,26 @@ pub fn get_default_settings() -> AppSettings {
             current_binding: default_post_process_shortcut.to_string(),
         },
     );
+    // On Windows, handy-keys blocks a registered combo, so Ctrl+Pause
+    // (Ctrl+Break) never reaches the focused app. Macs have no Pause key;
+    // macOS and Linux keep a four-key combo.
+    #[cfg(target_os = "windows")]
+    let default_cycle_language_shortcut = "ctrl+shift+pause";
+    #[cfg(target_os = "macos")]
+    let default_cycle_language_shortcut = "ctrl+option+shift+l";
+    #[cfg(target_os = "linux")]
+    let default_cycle_language_shortcut = "ctrl+alt+shift+l";
+
+    bindings.insert(
+        "cycle_language".to_string(),
+        ShortcutBinding {
+            id: "cycle_language".to_string(),
+            name: "Cycle Language".to_string(),
+            description: "Switches to the next of your preferred languages.".to_string(),
+            default_binding: default_cycle_language_shortcut.to_string(),
+            current_binding: default_cycle_language_shortcut.to_string(),
+        },
+    );
     bindings.insert(
         "cancel".to_string(),
         ShortcutBinding {

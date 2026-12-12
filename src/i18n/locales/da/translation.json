@@ -345,6 +345,10 @@
             "name": "Annulleringsgenvej",
             "description": "Tastaturgenvejen til at annullere den aktuelle optagelse."
           },
+          "cycle_language": {
+            "name": "Genvej til sprogskift",
+            "description": "Tastaturgenvejen til at skifte til det næste af dine foretrukne sprog."
+          },
           "transcribe_with_post_process": {
             "name": "Genvej til efterbehandling",
             "description": "Valgfrit: En dedikeret genvej, der altid anvender AI-efterbehandling på din transskription."
